@@ -1,0 +1,125 @@
+---
+import Icono from "./Icono.astro";
+import Salon from "../assets/salon.svg";
+import { site, enlaceWhatsapp } from "../data/site";
+---
+
+<section>
+  <div class="contenedor rejilla">
+    <div>
+      <p class="experiencia">{site.experiencia}</p>
+      <h1>Pintamos tu casa, sin sorpresas</h1>
+      <p class="texto">
+        Vemos el trabajo contigo, te damos un presupuesto por escrito y no
+        empezamos hasta que lo tengas todo claro.
+      </p>
+      <div class="acciones">
+        <a class="boton" href="#contacto">Pedir presupuesto <Icono nombre="flecha" /></a>
+        <a
+          class="boton boton-claro"
+          href={enlaceWhatsapp("Hola, me gustaría pedir presupuesto para pintar.")}
+          target="_blank"
+          rel="noopener"
+        >
+          <Icono nombre="whatsapp" /> Escribir por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="marco">
+      <Salon class="salon" />
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: clamp(5rem, 10vw, 8.5rem) var(--espacio);
+  }
+
+  .rejilla {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .experiencia {
+    padding-bottom: 0.6rem;
+    border-bottom: 3px solid var(--oro);
+    width: fit-content;
+    color: var(--oro-texto);
+    font-weight: 600;
+  }
+
+  h1 {
+    margin-top: 1.5rem;
+    font-size: clamp(2.75rem, 7vw, 4.75rem);
+    line-height: 0.98;
+  }
+
+  .texto {
+    max-width: 42ch;
+    margin-top: 1.5rem;
+    color: var(--tinta-suave);
+    font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  }
+
+  .acciones {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 23rem;
+    margin-top: 2rem;
+  }
+
+  .acciones :global(svg) {
+    font-size: 1.5rem;
+  }
+
+  /* Marco con dos esquinas doradas */
+  .marco {
+    position: relative;
+    align-self: center;
+  }
+
+  .marco::before,
+  .marco::after {
+    content: "";
+    position: absolute;
+    width: 45%;
+    height: 45%;
+    border: 3px solid var(--oro);
+  }
+
+  .marco::before {
+    top: -10px;
+    right: -10px;
+    border-bottom: 0;
+    border-left: 0;
+    border-top-right-radius: 34px;
+  }
+
+  .marco::after {
+    bottom: -10px;
+    left: -10px;
+    border-top: 0;
+    border-right: 0;
+    border-bottom-left-radius: 34px;
+  }
+
+  .salon {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    border: 5px solid #fff;
+    border-radius: 28px;
+    box-shadow: var(--sombra);
+  }
+
+  @media (min-width: 1000px) {
+    .rejilla {
+      grid-template-columns: 5fr 6fr;
+      align-items: center;
+      gap: 4.5rem;
+    }
+  }
+</style>

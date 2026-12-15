@@ -1,0 +1,75 @@
+---
+import { Image } from "astro:assets";
+import Onda from "./Onda.astro";
+import { trabajos } from "../data/trabajos";
+---
+
+<section id="trabajos">
+  <Onda color="var(--crema-oscura)" />
+  <div class="contenedor">
+    <h2 class="titulo">Así son nuestras obras</h2>
+    <p class="entradilla">
+      Fotos de trabajos reales. La preparación no se ve al terminar, pero es la que hace que quede bien.
+    </p>
+
+    <ul>
+      {trabajos.map(({ titulo, detalle, foto, alt }) => (
+        <li class="tarjeta">
+          <Image
+            src={foto}
+            alt={alt}
+            widths={[300, 600, 900]}
+            sizes="(min-width: 1000px) 280px, 45vw"
+          />
+          <div class="texto">
+            <h3>{titulo}</h3>
+            <p>{detalle}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  section {
+    position: relative;
+    padding-block: var(--espacio) calc(var(--espacio) + 1.5rem);
+    background: var(--crema-oscura);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+    margin-top: 2.5rem;
+  }
+
+  li {
+    overflow: hidden;
+  }
+
+  li > :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  .texto {
+    padding: clamp(0.9rem, 2vw, 1.25rem);
+  }
+
+  .texto p {
+    margin-top: 0.35rem;
+    color: var(--tinta-suave);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  @media (min-width: 1000px) {
+    ul {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

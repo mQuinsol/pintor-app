@@ -1,0 +1,183 @@
+---
+import { Image } from "astro:assets";
+import Icono from "./Icono.astro";
+import logo from "../assets/logo.png";
+import { site, enlaces } from "../data/site";
+---
+
+<header>
+  <div class="contenedor barra">
+    <a class="marca" href="/" aria-label={`${site.nombre}, inicio`}>
+      <Image src={logo} alt="" widths={[190, 380, 576]} sizes="190px" loading="eager" />
+    </a>
+
+    <nav id="menu" popover aria-label="Principal">
+      <button class="cerrar" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Cerrar menú">
+        <Icono nombre="cerrar" />
+      </button>
+      {enlaces.map(({ texto, href }) => <a href={href}>{texto}</a>)}
+    </nav>
+
+    <a class="telefono" href={`tel:+${site.whatsapp}`} aria-label={`Llamar al ${site.telefono}`}>
+      <Icono nombre="telefono" /><span>{site.telefono}</span>
+    </a>
+
+    <button class="abrir" type="button" popovertarget="menu" aria-label="Abrir menú">
+      <Icono nombre="menu" />
+    </button>
+  </div>
+
+  <svg class="onda" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="var(--verde)" d="M0 0H1440V20C1200 0 960 40 700 34C440 28 260 62 0 66Z" />
+    <path fill="var(--oro)" d="M620 0H1440V66C1280 30 1080 20 880 30C780 35 700 32 620 26Z" />
+    <path fill="var(--verde-oscuro)" d="M0 0H1440V50C1270 16 1080 14 880 27C640 42 420 4 250 18C150 26 80 44 0 48Z" />
+  </svg>
+</header>
+
+<script>
+  // En móvil, cierra el menú al elegir una sección
+  const menu = document.querySelector<HTMLElement>("#menu")!;
+  menu.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("a") && menu.matches(":popover-open")) {
+      menu.hidePopover();
+    }
+  });
+</script>
+
+<style>
+  header {
+    position: relative;
+    z-index: 1;
+    background: var(--verde-oscuro);
+    color: #fff;
+  }
+
+  .onda {
+    position: absolute;
+    top: calc(100% - 1px);
+    width: 100%;
+    height: clamp(28px, 4.5vw, 64px);
+    pointer-events: none;
+  }
+
+  .barra {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 1.5rem;
+    min-height: 4rem;
+    padding-block: 1rem 0.5rem;
+  }
+
+  /* Placa blanca que cuelga de la barra, por delante de la onda */
+  .marca {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    padding: 0.75rem 1rem;
+    border-bottom: 3px solid var(--oro);
+    border-radius: 0 0 var(--radio) var(--radio);
+    background: #fff;
+    box-shadow: var(--sombra);
+  }
+
+  .marca :global(img) {
+    width: clamp(8rem, 15vw, 11.5rem);
+    height: auto;
+  }
+
+  .telefono {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .telefono :global(svg) {
+    color: var(--oro);
+    font-size: 1.5rem;
+  }
+
+  .abrir,
+  .cerrar {
+    padding: 0.5rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  nav a {
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--oro);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  @media (max-width: 999px) {
+    nav {
+      inset: 0 0 auto;
+      width: 100%;
+      margin: 0;
+      padding: 1rem var(--margen) 2rem;
+      border: 0;
+      border-bottom: 4px solid var(--oro);
+      background: var(--verde-oscuro);
+      color: #fff;
+    }
+
+    nav::backdrop {
+      background: rgb(18 48 42 / 0.5);
+    }
+
+    nav a {
+      display: block;
+      padding-block: 0.6rem;
+      font-size: 1.375rem;
+      font-weight: 600;
+    }
+
+    .cerrar {
+      display: block;
+      margin: 0 -0.5rem 0 auto;
+    }
+  }
+
+  @media (max-width: 559px) {
+    .barra {
+      gap: 0.75rem;
+    }
+
+    .telefono span {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .abrir,
+    .cerrar {
+      display: none;
+    }
+
+    nav {
+      position: static;
+      display: flex;
+      gap: 1.75rem;
+      margin: 0 1rem 0 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font-size: 1rem;
+    }
+  }
+</style>

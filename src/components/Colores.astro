@@ -1,0 +1,198 @@
+---
+import { Image } from "astro:assets";
+import Icono from "./Icono.astro";
+import Onda from "./Onda.astro";
+import habitacion from "../assets/habitacion.png";
+import Pincelada from "../assets/pincelada.svg";
+import { colores, colorInicial } from "../data/colores";
+
+const acabados = [
+  { icono: "mate", titulo: "Mate", texto: "Disimula las imperfecciones. Para salones y dormitorios." },
+  { icono: "satinado", titulo: "Satinado", texto: "Tiene algo de brillo y refleja más la luz." },
+  { icono: "lavable", titulo: "Lavable", texto: "Aguanta la limpieza. Para cocinas, pasillos y casas con niños." },
+] as const;
+---
+
+<section id="colores">
+  <Onda color="var(--crema)" />
+  <div class="contenedor">
+    <h2 class="titulo">Diseño personalizado</h2>
+    <p class="entradilla">
+      Elige un color y mira cómo cambia la habitación. Si dudas, lo vemos juntos en la visita.
+    </p>
+
+    <div class="rejilla">
+      <div class="box">
+        <Image
+          src={habitacion}
+          alt="Habitación a medio pintar: el rodillo cubre la pared con el color elegido"
+          widths={[480, 800, 1227]}
+          sizes="(min-width: 1000px) 690px, 92vw"
+        />
+      </div>
+
+      <div class="panel">
+        <h3 id="titulo-colores">Colores</h3>
+        <div class="paleta tarjeta" role="group" aria-labelledby="titulo-colores">
+          {colores.map(({ nombre, valor }) => (
+            <button
+              type="button"
+              style={`background:${valor}`}
+              data-color={valor}
+              aria-label={nombre}
+              title={nombre}
+              aria-pressed={nombre === colorInicial.nombre ? "true" : "false"}
+            />
+          ))}
+        </div>
+        <p class="elegido" aria-live="polite">{colorInicial.nombre}</p>
+        <Pincelada class="pincelada" />
+      </div>
+    </div>
+
+    <ul class="acabados tarjeta" aria-label="Acabados">
+      {acabados.map(({ icono, titulo, texto }) => (
+        <li>
+          <span class="icono"><Icono nombre={icono} /></span>
+          <div>
+            <h3>{titulo}</h3>
+            <p>{texto}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>(".paleta button");
+  const elegido = document.querySelector<HTMLElement>(".elegido")!;
+
+  botones.forEach((boton) => {
+    boton.addEventListener("click", () => {
+      // --pintura se usa en toda la página: habitación, pincelada, hero y contacto
+      document.documentElement.style.setProperty("--pintura", boton.dataset.color!);
+      elegido.textContent = boton.title;
+      botones.forEach((b) => b.setAttribute("aria-pressed", String(b === boton)));
+    });
+  });
+</script>
+
+<style>
+  section {
+    position: relative;
+    padding-block: var(--espacio) calc(var(--espacio) + 1.5rem);
+  }
+
+  .rejilla {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .box {
+    align-self: start;
+    border: 5px solid #fff;
+    border-radius: 28px;
+    background: var(--pintura);
+    box-shadow: var(--sombra);
+    overflow: hidden;
+  }
+
+  .box :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .panel {
+    align-self: center;
+  }
+
+  .paleta {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding: 0.9rem;
+  }
+
+  .paleta button {
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid rgb(35 48 45 / 0.18);
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .paleta button[aria-pressed="true"] {
+    outline: 3px solid var(--oro);
+    outline-offset: 2px;
+  }
+
+  .paleta button:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 2px;
+  }
+
+  .elegido {
+    margin-top: 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .pincelada {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .acabados {
+    display: grid;
+    margin-top: 2.5rem;
+    padding: 0.5rem 1.5rem;
+  }
+
+  .acabados li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.1rem;
+  }
+
+  .acabados li + li {
+    border-top: 1px solid var(--crema-oscura);
+  }
+
+  .acabados p {
+    color: var(--tinta-suave);
+  }
+
+  .icono {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--verde-suave);
+    color: var(--verde);
+    font-size: 1.75rem;
+  }
+
+  @media (min-width: 1000px) {
+    .rejilla {
+      grid-template-columns: 3fr 2fr;
+      gap: 3rem;
+    }
+
+    .acabados {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .acabados li + li {
+      border-top: 0;
+    }
+  }
+</style>

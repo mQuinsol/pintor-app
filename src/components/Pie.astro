@@ -1,0 +1,45 @@
+---
+import { site, enlaces } from "../data/site";
+---
+
+<footer>
+  <div class="contenedor fila">
+    <p>© {new Date().getFullYear()} {site.nombre}</p>
+    <nav aria-label="Pie de página">
+      {enlaces.map(({ texto, href }) => <a href={href}>{texto}</a>)}
+    </nav>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-block: 1.5rem 2rem;
+    background: var(--verde-oscuro);
+    color: #fff;
+    font-size: 1rem;
+  }
+
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(201 159 79 / 0.45);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+  }
+
+  nav a {
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--oro);
+  }
+</style>

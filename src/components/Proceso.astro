@@ -1,0 +1,106 @@
+---
+import Icono from "./Icono.astro";
+import Onda from "./Onda.astro";
+
+const pasos = [
+  { icono: "formulario", titulo: "Nos escribes", texto: "Cuéntanos qué quieres pintar." },
+  { icono: "charla", titulo: "Hablamos", texto: "Resolvemos dudas y quedamos." },
+  { icono: "metro", titulo: "Lo vemos", texto: "Medimos y revisamos las paredes." },
+  { icono: "calculadora", titulo: "Presupuesto", texto: "Por escrito, y lo piensas con calma." },
+  { icono: "calendario", titulo: "Ponemos fecha", texto: "Acordamos el inicio y los días." },
+  { icono: "hecho", titulo: "Terminado", texto: "Lo repasamos contigo antes de irnos." },
+] as const;
+---
+
+<section id="proceso">
+  <Onda color="var(--tarjeta)" />
+  <div class="contenedor">
+    <h2 class="titulo">El proceso, paso a paso</h2>
+
+    <ol>
+      {pasos.map(({ icono, titulo, texto }) => (
+        <li>
+          <span class="icono"><Icono nombre={icono} /></span>
+          <div>
+            <h3>{titulo}</h3>
+            <p>{texto}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  section {
+    position: relative;
+    padding-block: var(--espacio);
+    background: var(--tarjeta);
+  }
+
+  ol {
+    display: grid;
+    margin-top: 2.5rem;
+  }
+
+  li {
+    position: relative;
+    display: flex;
+    gap: 1.25rem;
+    padding-bottom: 2rem;
+  }
+
+  /* Línea dorada que une cada paso con el siguiente */
+  li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(2rem - 1px);
+    width: 2px;
+    background: var(--oro);
+  }
+
+  .icono {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border: 2px solid var(--oro);
+    border-radius: 50%;
+    background: var(--verde);
+    color: #f1d9a3;
+    font-size: 1.875rem;
+  }
+
+  h3 {
+    margin-top: 0.35rem;
+  }
+
+  p {
+    margin-top: 0.25rem;
+    color: var(--tinta-suave);
+  }
+
+  @media (min-width: 1000px) {
+    ol {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
+    }
+
+    li {
+      flex-direction: column;
+      align-items: center;
+      padding: 0;
+      text-align: center;
+    }
+
+    li:not(:last-child)::before {
+      inset: calc(2rem - 1px) auto auto 50%;
+      width: calc(100% + 1rem);
+      height: 2px;
+    }
+  }
+</style>

@@ -1,0 +1,205 @@
+---
+import { Image } from "astro:assets";
+import Icono from "./Icono.astro";
+import coche from "../assets/coche.jpg";
+import { site } from "../data/site";
+---
+
+<section id="contacto">
+  <svg class="onda" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="var(--oro)" d="M0 10C160 90 420 150 760 120C1040 95 1260 110 1440 170V320H0Z" />
+    <path fill="var(--verde-oscuro)" d="M0 50C180 112 440 160 760 128C1040 100 1270 120 1440 186V320H0Z" />
+  </svg>
+
+  <div class="contenedor">
+    <h2 class="titulo">Pide tu presupuesto</h2>
+    <p class="entradilla">
+      Cuéntanos lo básico y te respondemos. Pedirlo no te compromete a nada.
+    </p>
+
+    <div class="ficha tarjeta">
+      <div class="empresa">
+        <Image
+          src={coche}
+          alt={`Coche de empresa de ${site.nombre}, con el rótulo en la puerta y las escaleras en el techo`}
+          widths={[400, 800]}
+          sizes="(min-width: 800px) 400px, 92vw"
+        />
+        <div class="datos">
+          <h3>¿Prefieres llamar?</h3>
+          <a class="telefono" href={`tel:+${site.whatsapp}`}>{site.telefono}</a>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <p>{site.zona}</p>
+        </div>
+      </div>
+
+      <form>
+        <label>
+          Nombre
+          <input name="nombre" autocomplete="name" required />
+        </label>
+        <label>
+          Localidad
+          <input name="localidad" autocomplete="address-level2" required />
+        </label>
+        <label class="ancho">
+          ¿Qué quieres pintar?
+          <select name="tipo" required>
+            <option value="">Elige una opción</option>
+            <option>Una o varias habitaciones</option>
+            <option>Un piso o casa entera</option>
+            <option>Un local</option>
+            <option>Otra cosa</option>
+          </select>
+        </label>
+        <label class="ancho">
+          Detalles (opcional)
+          <textarea name="detalles" rows="3" placeholder="Metros aproximados, estado de las paredes, fechas…"></textarea>
+        </label>
+        <button class="boton ancho">Enviar por WhatsApp <Icono nombre="flecha" /></button>
+        <p class="nota ancho">
+          Se abrirá WhatsApp con el mensaje ya escrito, para que lo revises antes de enviarlo.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { enlaceWhatsapp } from "../data/site";
+
+  const formulario = document.querySelector<HTMLFormElement>("#contacto form")!;
+
+  formulario.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const datos = new FormData(formulario);
+    const mensaje = [
+      "Hola, me gustaría pedir presupuesto.",
+      `Nombre: ${datos.get("nombre")}`,
+      `Localidad: ${datos.get("localidad")}`,
+      `Qué quiero pintar: ${datos.get("tipo")}`,
+      datos.get("detalles") && `Detalles: ${datos.get("detalles")}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    window.open(enlaceWhatsapp(mensaje), "_blank", "noopener");
+  });
+</script>
+
+<style>
+  section {
+    position: relative;
+    padding-block: var(--espacio) 2.5rem;
+  }
+
+  /* Fondo verde con onda dorada detrás de la ficha */
+  .onda {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: 24rem;
+  }
+
+  .contenedor {
+    position: relative;
+  }
+
+  .ficha {
+    display: grid;
+    max-width: 62rem;
+    margin: 2.5rem auto 0;
+    overflow: hidden;
+  }
+
+  .empresa {
+    display: flex;
+    flex-direction: column;
+    background: var(--verde);
+    color: #fff;
+  }
+
+  .empresa :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .datos {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    justify-items: start;
+    gap: 0.4rem;
+    padding: 1.5rem clamp(1.5rem, 3vw, 2rem);
+    border-top: 3px solid var(--oro);
+  }
+
+  .datos a {
+    overflow-wrap: anywhere;
+    text-decoration-color: var(--oro);
+    text-underline-offset: 0.25em;
+  }
+
+  .datos .telefono {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  form {
+    display: grid;
+    gap: 1.1rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #958b79;
+    border-radius: 10px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-weight: 400;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  ::placeholder {
+    color: #6d6a62;
+  }
+
+  .boton :global(svg) {
+    font-size: 1.5rem;
+  }
+
+  .nota {
+    color: var(--tinta-suave);
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 800px) {
+    .ficha {
+      grid-template-columns: 2fr 3fr;
+    }
+
+    form {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .ancho {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
