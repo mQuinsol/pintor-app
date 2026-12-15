@@ -2,8 +2,8 @@
 export const site = {
   nombre: "Pinturas y Decoraciones Juan",
   descripcion:
-    "Pintores con más de 10 años en el oficio. Mira nuestros trabajos, prueba colores y pide presupuesto.",
-  experiencia: "Más de 10 años en el oficio",
+    "Pintores con más de 5 años en el oficio. Mira nuestros trabajos, prueba colores y pide presupuesto.",
+  experiencia: "Más de 5 años en el oficio",
   telefono: "630 657 208",
   whatsapp: "34630657208",
   email: "pinturasydecojuan@gmail.com",
