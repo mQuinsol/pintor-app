@@ -27,7 +27,7 @@ import { site } from "../data/site";
           <h3>¿Prefieres llamar?</h3>
           <a class="telefono" href={`tel:+${site.whatsapp}`}>{site.telefono}</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
-          <p>{site.horario}</p>
+          <p class="horario">{site.horario}</p>
           <p>{site.zona}</p>
         </div>
       </div>
@@ -132,6 +132,11 @@ import { site } from "../data/site";
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.2;
+  }
+
+  .horario {
+    color: var(--oro-claro);
+    font-weight: 600;
   }
 
   form {
