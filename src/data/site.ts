@@ -2,7 +2,7 @@
 export const site = {
   nombre: "Pinturas y Decoraciones Juan",
   descripcion:
-    "Pintores con más de 10 años en el oficio. Mira nuestros trabajos, prueba colores y pide presupuesto por escrito.",
+    "Pintores con más de 10 años en el oficio. Mira nuestros trabajos, prueba colores y pide presupuesto.",
   experiencia: "Más de 10 años en el oficio",
   telefono: "630 657 208",
   whatsapp: "34630657208",
@@ -13,7 +13,7 @@ export const site = {
 
 // Datos del titular para el aviso legal
 export const titular = {
-  nombre: "Pinturas y Decoraciones Juan",
+  nombre: "Juan Antonio Gómez Calvo",
   nif: "Pendiente",
   domicilio: "Calvo, 3 - 36669 - Moraña (Pontevedra)",
 };
