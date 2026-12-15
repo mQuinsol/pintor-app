@@ -1,5 +1,7 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  // Añade aquí el dominio cuando lo tengas: site: "https://ejemplo.es"
+  // Dirección pública de la web. Cámbiala cuando haya dominio propio:
+  // la usan las etiquetas para compartir el enlace.
+  site: "https://pintor-app.pages.dev",
 });
