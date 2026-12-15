@@ -1,45 +1,129 @@
 ---
+import { Image } from "astro:assets";
+import OndaVerde from "./OndaVerde.astro";
+import logo from "../assets/logo.png";
 import { site, enlaces } from "../data/site";
 ---
 
 <footer>
-  <div class="contenedor fila">
-    <p>© {new Date().getFullYear()} {site.nombre}</p>
-    <nav aria-label="Pie de página">
-      {enlaces.map(({ texto, href }) => <a href={href}>{texto}</a>)}
-    </nav>
+  <OndaVerde invertida />
+
+  <div class="contenedor">
+    <div class="columnas">
+      <a class="marca" href="/" aria-label={`${site.nombre}, inicio`}>
+        <Image src={logo} alt="" widths={[190, 380, 576]} sizes="190px" />
+      </a>
+
+      <nav aria-label="Pie de página">
+        {enlaces.map(({ texto, href }) => <a href={href}>{texto}</a>)}
+      </nav>
+
+      <address>
+        <a class="telefono" href={`tel:+${site.whatsapp}`}>{site.telefono}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <span>{site.horario}</span>
+        <span>{site.zona}</span>
+      </address>
+    </div>
+
+    <div class="legal">
+      <p>© {new Date().getFullYear()} {site.nombre}</p>
+      <a href="/privacidad/">Aviso legal y política de privacidad</a>
+    </div>
   </div>
 </footer>
 
 <style>
   footer {
-    padding-block: 1.5rem 2rem;
+    position: relative;
+    /* Hueco para que la onda no tape el contenido anterior */
+    margin-top: clamp(28px, 4.5vw, 64px);
+    padding-block: 2.5rem 1.5rem;
     background: var(--verde-oscuro);
     color: #fff;
     font-size: 1rem;
   }
 
-  .fila {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 1rem 3rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgb(201 159 79 / 0.45);
+  .columnas {
+    display: grid;
+    gap: 2rem;
+    justify-items: start;
   }
 
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem 1.5rem;
+  /* Misma placa blanca que en la cabecera */
+  .marca {
+    padding: 0.75rem 1rem;
+    border-bottom: 3px solid var(--oro);
+    border-radius: var(--radio);
+    background: #fff;
   }
 
-  nav a {
+  .marca :global(img) {
+    width: 10rem;
+    height: auto;
+  }
+
+  nav,
+  address {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    justify-items: start;
+    font-style: normal;
+  }
+
+  .telefono {
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  a {
     text-decoration: none;
   }
 
-  nav a:hover {
+  a:hover {
     text-decoration: underline;
     text-decoration-color: var(--oro);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(201 159 79 / 0.45);
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 560px) {
+    .columnas {
+      grid-template-columns: repeat(2, auto);
+      justify-content: space-between;
+    }
+
+    .marca {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .columnas {
+      grid-template-columns: repeat(3, auto);
+    }
+
+    .marca {
+      grid-column: auto;
+      align-self: start;
+    }
+
+    nav {
+      grid-template-columns: repeat(2, auto);
+      column-gap: 3rem;
+    }
   }
 </style>

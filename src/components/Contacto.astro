@@ -1,15 +1,13 @@
 ---
 import { Image } from "astro:assets";
 import Icono from "./Icono.astro";
+import Onda from "./Onda.astro";
 import coche from "../assets/coche.jpg";
 import { site } from "../data/site";
 ---
 
 <section id="contacto">
-  <svg class="onda" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="var(--oro)" d="M0 10C160 90 420 150 760 120C1040 95 1260 110 1440 170V320H0Z" />
-    <path fill="var(--verde-oscuro)" d="M0 50C180 112 440 160 760 128C1040 100 1270 120 1440 186V320H0Z" />
-  </svg>
+  <Onda color="var(--crema)" />
 
   <div class="contenedor">
     <h2 class="titulo">Pide tu presupuesto</h2>
@@ -29,6 +27,7 @@ import { site } from "../data/site";
           <h3>¿Prefieres llamar?</h3>
           <a class="telefono" href={`tel:+${site.whatsapp}`}>{site.telefono}</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
+          <p>{site.horario}</p>
           <p>{site.zona}</p>
         </div>
       </div>
@@ -90,19 +89,7 @@ import { site } from "../data/site";
 <style>
   section {
     position: relative;
-    padding-block: var(--espacio) 2.5rem;
-  }
-
-  /* Fondo verde con onda dorada detrás de la ficha */
-  .onda {
-    position: absolute;
-    inset: auto 0 0;
-    width: 100%;
-    height: 24rem;
-  }
-
-  .contenedor {
-    position: relative;
+    padding-block: var(--espacio);
   }
 
   .ficha {

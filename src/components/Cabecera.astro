@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Icono from "./Icono.astro";
+import OndaVerde from "./OndaVerde.astro";
 import logo from "../assets/logo.png";
 import { site, enlaces } from "../data/site";
 ---
@@ -27,11 +28,7 @@ import { site, enlaces } from "../data/site";
     </button>
   </div>
 
-  <svg class="onda" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="var(--verde)" d="M0 0H1440V20C1200 0 960 40 700 34C440 28 260 62 0 66Z" />
-    <path fill="var(--oro)" d="M620 0H1440V66C1280 30 1080 20 880 30C780 35 700 32 620 26Z" />
-    <path fill="var(--verde-oscuro)" d="M0 0H1440V50C1270 16 1080 14 880 27C640 42 420 4 250 18C150 26 80 44 0 48Z" />
-  </svg>
+  <OndaVerde />
 </header>
 
 <script>
@@ -50,14 +47,6 @@ import { site, enlaces } from "../data/site";
     z-index: 1;
     background: var(--verde-oscuro);
     color: #fff;
-  }
-
-  .onda {
-    position: absolute;
-    top: calc(100% - 1px);
-    width: 100%;
-    height: clamp(28px, 4.5vw, 64px);
-    pointer-events: none;
   }
 
   .barra {

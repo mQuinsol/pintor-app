@@ -1,0 +1,32 @@
+---
+// Onda de la marca (verde, dorado y verde oscuro). La comparten la cabecera y el pie.
+// La etiqueta que la use necesita position: relative.
+interface Props {
+  invertida?: boolean;
+}
+
+const { invertida = false } = Astro.props;
+---
+
+<svg class:list={{ invertida }} viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="var(--verde)" d="M0 4H1440V20C1200 0 960 40 700 34C440 28 260 62 0 66Z" />
+  <path fill="var(--oro)" d="M620 4H1440V66C1280 30 1080 20 880 30C780 35 700 32 620 26Z" />
+  <path fill="var(--verde-oscuro)" d="M0 0H1440V50C1270 16 1080 14 880 27C640 42 420 4 250 18C150 26 80 44 0 48Z" />
+</svg>
+
+<style>
+  svg {
+    position: absolute;
+    top: calc(100% - 2px);
+    left: 0;
+    width: 100%;
+    height: clamp(28px, 4.5vw, 64px);
+    pointer-events: none;
+  }
+
+  .invertida {
+    top: auto;
+    bottom: calc(100% - 2px);
+    transform: rotate(180deg);
+  }
+</style>

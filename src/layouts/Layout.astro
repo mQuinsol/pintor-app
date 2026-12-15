@@ -3,6 +3,12 @@ import "@fontsource-variable/familjen-grotesk";
 import "../styles/global.css";
 import { site } from "../data/site";
 import { colorInicial } from "../data/colores";
+
+interface Props {
+  titulo?: string;
+}
+
+const { titulo = site.nombre } = Astro.props;
 ---
 
 <!doctype html>
@@ -10,7 +16,7 @@ import { colorInicial } from "../data/colores";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{site.nombre}</title>
+    <title>{titulo}</title>
     <meta name="description" content={site.descripcion} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>

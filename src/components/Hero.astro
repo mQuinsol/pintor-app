@@ -74,10 +74,11 @@ import { site, enlaceWhatsapp } from "../data/site";
     font-size: 1.5rem;
   }
 
-  /* Marco con dos esquinas doradas */
+  /* Marco con dos esquinas doradas. Solo en escritorio, al lado del texto:
+     en móvil y tablet retrasaría la siguiente sección */
   .marco {
+    display: none;
     position: relative;
-    align-self: center;
   }
 
   .marco::before,
@@ -120,6 +121,10 @@ import { site, enlaceWhatsapp } from "../data/site";
       grid-template-columns: 5fr 6fr;
       align-items: center;
       gap: 4.5rem;
+    }
+
+    .marco {
+      display: block;
     }
   }
 </style>
