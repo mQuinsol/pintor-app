@@ -1,26 +1,19 @@
 ---
 import { Image } from "astro:assets";
 import Icono from "./Icono.astro";
-import Onda from "./Onda.astro";
 import habitacion from "../assets/habitacion.png";
-import Pincelada from "../assets/pincelada.svg";
 import { colores, colorInicial } from "../data/colores";
 
 const acabados = [
-  { icono: "mate", titulo: "Mate", texto: "Disimula las imperfecciones. Para salones y dormitorios." },
-  { icono: "satinado", titulo: "Satinado", texto: "Tiene algo de brillo y refleja más la luz." },
-  { icono: "lavable", titulo: "Lavable", texto: "Aguanta la limpieza. Para cocinas, pasillos y casas con niños." },
+  { icono: "mate", titulo: "Mate", texto: "Disimula imperfecciones." },
+  { icono: "satinado", titulo: "Satinado", texto: "Da más luz, con algo de brillo." },
+  { icono: "lavable", titulo: "Lavable", texto: "Aguanta la limpieza diaria." },
 ] as const;
 ---
 
 <section id="colores">
-  <Onda color="var(--crema)" />
   <div class="contenedor">
     <h2 class="titulo">Diseño personalizado</h2>
-    <p class="entradilla">
-      Elige un color y mira cómo cambia la habitación. Si dudas, lo vemos juntos en la visita.
-    </p>
-
     <div class="rejilla">
       <div class="box">
         <Image
@@ -32,8 +25,8 @@ const acabados = [
       </div>
 
       <div class="panel">
-        <h3 id="titulo-colores">Colores</h3>
-        <div class="paleta tarjeta" role="group" aria-labelledby="titulo-colores">
+        <p>Elige un color y mira cómo cambia la habitación. Si dudas, lo vemos juntos en la visita.</p>
+        <div class="paleta" role="group" aria-label="Colores">
           {colores.map(({ nombre, valor }) => (
             <button
               type="button"
@@ -46,7 +39,6 @@ const acabados = [
           ))}
         </div>
         <p class="elegido" aria-live="polite">{colorInicial.nombre}</p>
-        <Pincelada class="pincelada" />
       </div>
     </div>
 
@@ -54,10 +46,8 @@ const acabados = [
       {acabados.map(({ icono, titulo, texto }) => (
         <li>
           <span class="icono"><Icono nombre={icono} /></span>
-          <div>
-            <h3>{titulo}</h3>
-            <p>{texto}</p>
-          </div>
+          <h3>{titulo}</h3>
+          <p>{texto}</p>
         </li>
       ))}
     </ul>
@@ -70,7 +60,7 @@ const acabados = [
 
   botones.forEach((boton) => {
     boton.addEventListener("click", () => {
-      // --pintura se usa en toda la página: habitación, pincelada, hero y contacto
+      // --pintura se usa en la habitación y en la pared del hero
       document.documentElement.style.setProperty("--pintura", boton.dataset.color!);
       elegido.textContent = boton.title;
       botones.forEach((b) => b.setAttribute("aria-pressed", String(b === boton)));
@@ -79,21 +69,16 @@ const acabados = [
 </script>
 
 <style>
-  section {
-    position: relative;
-    padding-block: var(--espacio) calc(var(--espacio) + 1.5rem);
-  }
-
   .rejilla {
     display: grid;
-    gap: 2rem;
-    margin-top: 2.5rem;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
   }
 
   .box {
     align-self: start;
-    border: 5px solid #fff;
-    border-radius: 28px;
+    border: 4px solid #fff;
+    border-radius: 22px;
     background: var(--pintura);
     box-shadow: var(--sombra);
     overflow: hidden;
@@ -111,13 +96,12 @@ const acabados = [
   .paleta {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    gap: 0.5rem;
-    margin-top: 0.75rem;
-    padding: 0.9rem;
+    gap: 0.6rem;
+    margin-top: 1rem;
   }
 
   .paleta button {
-    aspect-ratio: 1;
+    aspect-ratio: 1.15;
     padding: 0;
     border: 1px solid rgb(35 48 45 / 0.18);
     border-radius: 12px;
@@ -135,64 +119,46 @@ const acabados = [
   }
 
   .elegido {
-    margin-top: 1.25rem;
-    font-size: 1.5rem;
+    margin-top: 0.9rem;
     font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  .pincelada {
-    width: 100%;
-    height: auto;
-    overflow: visible;
   }
 
   .acabados {
     display: grid;
-    margin-top: 2.5rem;
-    padding: 0.5rem 1.5rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding: 1.1rem 0.75rem;
+    text-align: center;
   }
 
-  .acabados li {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding-block: 1.1rem;
-  }
-
-  .acabados li + li {
-    border-top: 1px solid var(--crema-oscura);
+  .acabados h3 {
+    font-size: 1.0625rem;
   }
 
   .acabados p {
+    margin-top: 0.15rem;
     color: var(--tinta-suave);
+    font-size: 0.9375rem;
+    line-height: 1.35;
   }
 
   .icono {
     display: grid;
-    flex: none;
     place-items: center;
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0 auto 0.4rem;
     border-radius: 50%;
     background: var(--verde-suave);
     color: var(--verde);
-    font-size: 1.75rem;
+    font-size: 1.5rem;
   }
 
-  @media (min-width: 1000px) {
+  @media (min-width: 700px) {
     .rejilla {
-      grid-template-columns: 3fr 2fr;
-      gap: 3rem;
-    }
-
-    .acabados {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-    }
-
-    .acabados li + li {
-      border-top: 0;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(1.5rem, 4vw, 3rem);
     }
   }
 </style>

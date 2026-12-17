@@ -1,0 +1,63 @@
+---
+import Icono from "./Icono.astro";
+
+const servicios = [
+  { icono: "rodillo", titulo: "Pintura interior" },
+  { icono: "casa", titulo: "Pintura exterior" },
+  { icono: "suelo", titulo: "Suelos, pistas y piscinas" },
+  { icono: "proteger", titulo: "Arreglos, bajantes y canalones" },
+] as const;
+---
+
+<section id="servicios">
+  <div class="contenedor">
+    <h2 class="titulo">Nuestros servicios</h2>
+
+    <ul>
+      {servicios.map(({ icono, titulo }) => (
+        <li class="tarjeta">
+          <span class="icono"><Icono nombre={icono} /></span>
+          <h3>{titulo}</h3>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  li {
+    padding: 1.1rem 0.75rem;
+    text-align: center;
+  }
+
+  .icono {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin: 0 auto 0.65rem;
+    border-radius: 50%;
+    background: var(--verde-suave);
+    color: var(--verde);
+    font-size: 1.75rem;
+  }
+
+  h3 {
+    font-size: 1.0625rem;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 700px) {
+    ul {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+  }
+</style>

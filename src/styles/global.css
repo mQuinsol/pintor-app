@@ -20,7 +20,8 @@
 
   --margen: clamp(1.25rem, 5vw, 4rem);
   --ancho: 74rem;
-  --espacio: clamp(3.5rem, 8vw, 6.5rem);
+  --espacio: clamp(1.25rem, 3.2vw, 2.75rem);
+  --titulares: "DM Serif Display", Georgia, serif;
   --radio: 20px;
   --sombra: 0 10px 30px -12px rgb(74 55 25 / 0.28);
 
@@ -63,8 +64,10 @@ ul {
 
 h1,
 h2 {
-  letter-spacing: -0.025em;
-  line-height: 1.05;
+  font-family: var(--titulares);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
@@ -88,6 +91,10 @@ a {
   outline-offset: 3px;
 }
 
+section[id] {
+  padding-block: var(--espacio);
+}
+
 .contenedor {
   width: min(100% - 2 * var(--margen), var(--ancho));
   margin-inline: auto;
@@ -98,8 +105,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
-  font-size: clamp(1.875rem, 4.5vw, 2.875rem);
+  gap: 1.25rem;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
   text-align: center;
 }
 
@@ -132,45 +139,48 @@ a {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.95rem 1.4rem;
-  border: 2px solid var(--oro);
+  border: 1px solid var(--oro);
   border-radius: 14px;
-  background: linear-gradient(#1f7559, #0f4636);
+  background: linear-gradient(#f0cf85, #cfa352);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.25),
     0 10px 20px -8px rgb(18 48 42 / 0.65);
-  color: #fff;
+  color: var(--verde-oscuro);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
 }
 
+.boton svg {
+  flex: none;
+  font-size: 1.375rem;
+}
+
 .boton:hover {
+  background: linear-gradient(#f7dc9c, #d9b062);
+}
+
+/* Para enviar el formulario */
+.boton-verde {
+  background: linear-gradient(#1f7559, #0f4636);
+  color: #fff;
+}
+
+.boton-verde:hover {
   background: linear-gradient(#17614a, #12302a);
-}
-
-.boton-claro {
-  justify-content: start;
-  background: linear-gradient(#fff, #f3e8d3);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 10px 20px -8px rgb(18 48 42 / 0.45);
-  color: var(--verde-oscuro);
-}
-
-.boton-claro:hover {
-  background: linear-gradient(#f7f2ea, #e9d9bb);
 }
 
 @media (max-width: 559px) {
   .titulo {
-    gap: 0.75rem;
+    gap: 0.7rem;
+    font-size: clamp(1.375rem, 6.6vw, 1.75rem);
   }
 
   .titulo::before,
   .titulo::after {
-    flex-basis: 2rem;
+    flex-basis: 1.25rem;
     flex-shrink: 0;
   }
 }

@@ -1,6 +1,5 @@
 ---
 import Icono from "./Icono.astro";
-import Onda from "./Onda.astro";
 
 const pasos = [
   { icono: "formulario", titulo: "Nos escribes", texto: "Cuéntanos qué quieres pintar." },
@@ -13,18 +12,18 @@ const pasos = [
 ---
 
 <section id="proceso">
-  <Onda color="var(--tarjeta)" />
   <div class="contenedor">
     <h2 class="titulo">El proceso, paso a paso</h2>
+    <p class="entradilla">
+      Cubrimos suelos y muebles antes de empezar, y recogemos al acabar cada jornada.
+    </p>
 
     <ol>
       {pasos.map(({ icono, titulo, texto }) => (
         <li>
           <span class="icono"><Icono nombre={icono} /></span>
-          <div>
-            <h3>{titulo}</h3>
-            <p>{texto}</p>
-          </div>
+          <h3>{titulo}</h3>
+          <p>{texto}</p>
         </li>
       ))}
     </ol>
@@ -32,56 +31,54 @@ const pasos = [
 </section>
 
 <style>
-  section {
-    position: relative;
-    padding-block: var(--espacio) calc(var(--espacio) + 1.5rem);
-    background: var(--tarjeta);
-  }
-
   ol {
     display: grid;
-    margin-top: 2.5rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem 0.5rem;
+    margin-top: 1.5rem;
   }
 
   li {
     position: relative;
-    display: flex;
-    gap: 1.25rem;
-    padding-bottom: 2rem;
+    text-align: center;
   }
 
-  /* Línea dorada que une cada paso con el siguiente */
-  li:not(:last-child)::before {
+  /* Línea dorada que une cada paso con el siguiente de su fila */
+  li:not(:nth-child(3n))::before {
     content: "";
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(2rem - 1px);
-    width: 2px;
+    top: calc(1.75rem - 1px);
+    left: 50%;
+    width: calc(100% + 0.5rem);
+    height: 2px;
     background: var(--oro);
   }
 
   .icono {
     position: relative;
     display: grid;
-    flex: none;
     place-items: center;
-    width: 4rem;
-    height: 4rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-inline: auto;
     border: 2px solid var(--oro);
     border-radius: 50%;
     background: var(--verde);
     color: #f1d9a3;
-    font-size: 1.875rem;
+    font-size: 1.625rem;
   }
 
   h3 {
-    margin-top: 0.35rem;
+    margin-top: 0.5rem;
+    font-size: 1.0625rem;
   }
 
-  p {
+  li p {
+    display: none;
     margin-top: 0.25rem;
     color: var(--tinta-suave);
+    font-size: 1rem;
+    line-height: 1.4;
   }
 
   @media (min-width: 1000px) {
@@ -90,17 +87,21 @@ const pasos = [
       gap: 1rem;
     }
 
-    li {
-      flex-direction: column;
-      align-items: center;
-      padding: 0;
-      text-align: center;
+    li:nth-child(3)::before {
+      content: "";
+      position: absolute;
+      top: calc(1.75rem - 1px);
+      left: 50%;
+      height: 2px;
+      background: var(--oro);
     }
 
     li:not(:last-child)::before {
-      inset: calc(2rem - 1px) auto auto 50%;
       width: calc(100% + 1rem);
-      height: 2px;
+    }
+
+    li p {
+      display: block;
     }
   }
 </style>
