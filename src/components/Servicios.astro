@@ -1,5 +1,6 @@
 ---
 import Icono from "./Icono.astro";
+import { site } from "../data/site";
 
 const servicios = [
   { icono: "rodillo", titulo: "Pintura interior" },
@@ -12,6 +13,7 @@ const servicios = [
 <section id="servicios">
   <div class="contenedor">
     <h2 class="titulo">Nuestros servicios</h2>
+    <p class="entradilla">Trabajamos en {site.zona}.</p>
 
     <ul>
       {servicios.map(({ icono, titulo }) => (

@@ -9,8 +9,30 @@ interface Props {
   titulo?: string;
 }
 
-const { titulo = site.nombre } = Astro.props;
+const { titulo = site.titulo } = Astro.props;
+const pagina = new URL(Astro.url.pathname, Astro.site);
 const imagen = new URL("/compartir.jpg", Astro.site);
+
+// Datos del negocio para Google. Deben coincidir con los de su ficha.
+const negocio = {
+  "@context": "https://schema.org",
+  "@type": "HousePainter",
+  name: site.nombre,
+  url: new URL("/", Astro.site),
+  image: imagen,
+  telephone: `+${site.whatsapp}`,
+  email: site.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Lugar Calvo, 3",
+    postalCode: "36669",
+    addressLocality: "Moraña",
+    addressRegion: "Pontevedra",
+    addressCountry: "ES",
+  },
+  areaServed: ["Moraña", "Pontevedra"],
+  openingHours: "Mo-Fr 09:00-17:00",
+};
 ---
 
 <!doctype html>
@@ -20,6 +42,7 @@ const imagen = new URL("/compartir.jpg", Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={site.descripcion} />
+    <link rel="canonical" href={pagina} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Vista previa al compartir el enlace (WhatsApp, Facebook…) -->
@@ -28,13 +51,15 @@ const imagen = new URL("/compartir.jpg", Astro.site);
     <meta property="og:site_name" content={site.nombre} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={site.descripcion} />
-    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:url" content={pagina} />
     <meta property="og:image" content={imagen} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`Logo de ${site.nombre}`} />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(negocio)} />
   </head>
   <body>
     <slot />

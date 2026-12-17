@@ -1,8 +1,9 @@
 // Datos del negocio: se cambian aquí y se actualizan en toda la web.
 export const site = {
   nombre: "Pinturas y Decoraciones Juan",
+  titulo: "Pintor en Moraña y Pontevedra | Pinturas y Decoraciones Juan",
   descripcion:
-    "Pintores con 15 años en el oficio. Mira nuestros trabajos, prueba colores y pide presupuesto.",
+    "Pintores en Moraña, Pontevedra y alrededores, con 15 años en el oficio: interiores, fachadas, suelos y canalones. Mira nuestras obras y pide presupuesto.",
   experiencia: "15 años en el oficio",
   telefono: "630 657 208",
   whatsapp: "34630657208",
